@@ -1,8 +1,8 @@
 cask "moonlight-vplus" do
-  version "6.5.9"
-  sha256 "6203b08ac4427a549d0ccc58e1841e7b4787ddf5c7f93dd671057256a0fa51b1"
+  version "6.5.11"
+  sha256 "afc0207d044d9176b61ef5279b312b2e10807c475b0d2f13b955cfa5e10efec2"
 
-  url "https://github.com/qiin2333/moonlight-qt/releases/download/v#{version}/Moonlight-VPlus-#{version}-arm64.dmg"
+  url "https://github.com/qiin2333/moonlight-qt/releases/download/v#{version}/Moonlight-VPlus-#{version}-universal.dmg"
   name "Moonlight V+"
   desc "Enhanced Moonlight client for Foundation Sunshine"
   homepage "https://github.com/qiin2333/moonlight-qt"

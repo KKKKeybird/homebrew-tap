@@ -76,7 +76,7 @@ case "${target}" in
     sync_github_cask "macchiato" "ObservedObserver/Macchiato" "" "Macchiato.dmg"
     ;;
   moonlight-vplus)
-    sync_github_cask "moonlight-vplus" "qiin2333/moonlight-qt" "v" "Moonlight-VPlus-{version}-arm64.dmg"
+    sync_github_cask "moonlight-vplus" "qiin2333/moonlight-qt" "v" "Moonlight-VPlus-{version}-universal.dmg"
     ;;
   scriptplayerplus)
     sync_github_cask "scriptplayerplus" "sioaeko/scriptplayer-plus" "v" "ScriptPlayerPlus-{version}-arm64-mac.dmg"
