@@ -4,7 +4,7 @@ cask "rpg-maker-macos-launcher" do
 
   url "https://github.com/m5kro/RPG-Maker-MacOS-Launcher/releases/download/#{version}/RPG-Maker-Launcher.zip"
   name "RPG Maker macOS Launcher"
-  desc "Launcher for RPG Maker games on macOS"
+  desc "Launcher for RPG Maker games"
   homepage "https://github.com/m5kro/RPG-Maker-MacOS-Launcher"
 
   livecheck do
@@ -12,7 +12,7 @@ cask "rpg-maker-macos-launcher" do
     strategy :github_latest
   end
 
-  depends_on macos: :big_sur
+  depends_on :macos
 
   app "RPG-Maker-Launcher.app"
 
