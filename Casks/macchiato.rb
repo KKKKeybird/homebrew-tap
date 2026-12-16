@@ -1,6 +1,6 @@
 cask "macchiato" do
-  version "0.2.0"
-  sha256 "98769970549b17008aa6daffbe1d6b6c80f87b87d339d0639968b6d3d179c092"
+  version "0.2.1"
+  sha256 "3390bfe5454a9e36b920d3b8bbc7f8e2f3d81684a34afecb3e29897cdc456f86"
 
   url "https://github.com/KKKKeybird/Macchiato/releases/download/#{version}/Macchiato.dmg"
   name "Macchiato"
