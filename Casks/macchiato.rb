@@ -1,11 +1,11 @@
 cask "macchiato" do
-  version "0.1.0"
-  sha256 "a8c04061485d9f0207aeccf7990e6f1501830a97d7e7f08a40adba5b10839e69"
+  version "0.2.0"
+  sha256 "98769970549b17008aa6daffbe1d6b6c80f87b87d339d0639968b6d3d179c092"
 
-  url "https://github.com/ObservedObserver/Macchiato/releases/download/#{version}/Macchiato.dmg"
+  url "https://github.com/KKKKeybird/Macchiato/releases/download/#{version}/Macchiato.dmg"
   name "Macchiato"
   desc "Menu bar utility to prevent sleep"
-  homepage "https://github.com/ObservedObserver/Macchiato"
+  homepage "https://github.com/KKKKeybird/Macchiato"
 
   livecheck do
     url :url
@@ -20,6 +20,9 @@ cask "macchiato" do
   caveats <<~EOS
     Enable Keep Awake from the menu bar after launching Macchiato.
     macOS may ask you to approve Macchiato Helper in System Settings
-    the first time you enable lid-closed sleep control.
+    the first time you enable lid-closed sleep control or after upgrading.
+    This build is signed with Apple Development and is not notarized.
+    If an earlier Macchiato build left sleep disabled, restore it once with:
+      sudo pmset -a disablesleep 0
   EOS
 end

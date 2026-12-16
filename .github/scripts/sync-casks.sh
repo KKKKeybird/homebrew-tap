@@ -73,7 +73,7 @@ sync_github_cask() {
 
 case "${target}" in
   macchiato)
-    sync_github_cask "macchiato" "ObservedObserver/Macchiato" "" "Macchiato.dmg"
+    sync_github_cask "macchiato" "KKKKeybird/Macchiato" "" "Macchiato.dmg"
     ;;
   moonlight-vplus)
     sync_github_cask "moonlight-vplus" "qiin2333/moonlight-qt" "v" "Moonlight-VPlus-{version}-universal.dmg"
