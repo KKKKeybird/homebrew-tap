@@ -1,6 +1,6 @@
 cask "macchiato" do
-  version "0.2.2"
-  sha256 "d05d91b381bbbf2512cf11128d7f224112751e5946c2cb69756ed052fd03c86b"
+  version "0.2.3"
+  sha256 "5e4cf1981bd0876a95a7986400f5c38b51827522462a881c0e7505bd49dc59ee"
 
   url "https://github.com/KKKKeybird/Macchiato/releases/download/#{version}/Macchiato.dmg"
   name "Macchiato"
@@ -22,7 +22,7 @@ cask "macchiato" do
     macOS may ask you to approve Macchiato Helper in System Settings
     the first time you enable lid-closed sleep control or after upgrading.
     This build is signed with Apple Development and is not notarized.
-    If an earlier Macchiato build left sleep disabled, restore it once with:
-      sudo pmset -a disablesleep 0
+    If an earlier build left sleep disabled, turn Keep Awake on and then off
+    to restore normal sleep.
   EOS
 end

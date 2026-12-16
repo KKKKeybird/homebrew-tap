@@ -19,5 +19,7 @@ cask "rpg-maker-macos-launcher" do
   caveats <<~EOS
     The upstream app is ad hoc signed and is not notarized.
     macOS may require approval before the first launch.
+    On Apple silicon, this version launches EasyRPG and older Intel-only
+    NW.js builds through Rosetta.
   EOS
 end
