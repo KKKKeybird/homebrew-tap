@@ -12,7 +12,7 @@ cask "xenolauncher" do
     strategy :github_latest
   end
 
-  deprecate! date: "2026-12-16", because: :repo_archived
+  deprecate! date: "2026-12-16", because: :discontinued
 
   depends_on arch: :arm64
   depends_on macos: :monterey
