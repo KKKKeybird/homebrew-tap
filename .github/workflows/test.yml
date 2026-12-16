@@ -35,4 +35,5 @@ jobs:
         run: |
           brew tap KKKKeybird/tap
           brew style --cask "KKKKeybird/tap/${{ matrix.cask }}"
-          brew audit --cask --online "KKKKeybird/tap/${{ matrix.cask }}"
+          # The scheduled sync updates versions independently of these package checks.
+          brew audit --cask --online --except=livecheck_version "KKKKeybird/tap/${{ matrix.cask }}"

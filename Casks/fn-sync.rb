@@ -1,8 +1,8 @@
 require_relative "../lib/fn_signed_download_strategy"
 
 cask "fn-sync" do
-  version "0.2.3"
-  sha256 "4bca0c5f0d57a0aafd7c20545edf5c1f8b82151e7baf9bb7ff2113deb5605994"
+  version "0.2.6"
+  sha256 "f608311014c1bea72e7429e18bbd0c88e62d60a68f4a44a0c1c0563b84e63f92"
 
   url "https://iso.liveupdate.fnnas.com/pc/fn-sync_#{version}_aarch64.dmg",
       using: FnSignedDownloadStrategy
