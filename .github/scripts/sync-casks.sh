@@ -6,9 +6,9 @@ cd "${repo_root}"
 
 target="${1:-}"
 case "${target}" in
-  fn-sync|haima-cloud|macchiato|moonlight-vplus|qiyou|scriptplayerplus|tmog|xenolauncher) ;;
+  fn-sync|haima-cloud|macchiato|moonlight-vplus|qiyou|scriptplayerplus|tmog) ;;
   *)
-    echo "Usage: $0 {fn-sync|haima-cloud|macchiato|moonlight-vplus|qiyou|scriptplayerplus|tmog|xenolauncher}" >&2
+    echo "Usage: $0 {fn-sync|haima-cloud|macchiato|moonlight-vplus|qiyou|scriptplayerplus|tmog}" >&2
     exit 2
     ;;
 esac
@@ -80,9 +80,6 @@ case "${target}" in
     ;;
   scriptplayerplus)
     sync_github_cask "scriptplayerplus" "sioaeko/scriptplayer-plus" "v" "ScriptPlayerPlus-{version}-arm64-mac.dmg"
-    ;;
-  xenolauncher)
-    sync_github_cask "xenolauncher" "m5kro/Xenolauncher" "" "Xenolauncher-arm64.zip"
     ;;
 esac
 

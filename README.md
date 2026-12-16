@@ -14,7 +14,6 @@ Personal Homebrew tap for packages maintained by KeyBird.
 | `qiyou`            | 奇游加速器        |
 | `scriptplayerplus` | ScriptPlayer+     |
 | `tmog`             | Task Manager TMOG |
-| `xenolauncher`     | Xenolauncher      |
 
 ```sh
 brew tap KKKKeybird/tap

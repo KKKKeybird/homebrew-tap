@@ -22,7 +22,6 @@ jobs:
           - qiyou
           - scriptplayerplus
           - tmog
-          - xenolauncher
     runs-on: macos-26
     steps:
       - name: Check out tap
