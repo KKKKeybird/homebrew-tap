@@ -1,0 +1,14 @@
+name: Sync rpg-maker-macos-launcher cask
+
+on:
+  schedule:
+    - cron: "47 2,14 * * *"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    permissions:
+      contents: write
+    uses: ./.github/workflows/_sync-cask.yml
+    with:
+      cask: rpg-maker-macos-launcher

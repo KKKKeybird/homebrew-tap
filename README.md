@@ -12,6 +12,7 @@ Personal Homebrew tap for packages maintained by KeyBird.
 | `macchiato`        | Macchiato         |
 | `moonlight-vplus`  | Moonlight V+      |
 | `qiyou`            | 奇游加速器        |
+| `rpg-maker-macos-launcher` | RPG Maker macOS Launcher |
 | `scriptplayerplus` | ScriptPlayer+     |
 | `tmog`             | Task Manager TMOG |
 

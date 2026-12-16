@@ -6,9 +6,9 @@ cd "${repo_root}"
 
 target="${1:-}"
 case "${target}" in
-  fn-sync|haima-cloud|macchiato|moonlight-vplus|qiyou|scriptplayerplus|tmog) ;;
+  fn-sync|haima-cloud|macchiato|moonlight-vplus|qiyou|rpg-maker-macos-launcher|scriptplayerplus|tmog) ;;
   *)
-    echo "Usage: $0 {fn-sync|haima-cloud|macchiato|moonlight-vplus|qiyou|scriptplayerplus|tmog}" >&2
+    echo "Usage: $0 {fn-sync|haima-cloud|macchiato|moonlight-vplus|qiyou|rpg-maker-macos-launcher|scriptplayerplus|tmog}" >&2
     exit 2
     ;;
 esac
@@ -77,6 +77,9 @@ case "${target}" in
     ;;
   moonlight-vplus)
     sync_github_cask "moonlight-vplus" "qiin2333/moonlight-qt" "v" "Moonlight-VPlus-{version}-universal.dmg"
+    ;;
+  rpg-maker-macos-launcher)
+    sync_github_cask "rpg-maker-macos-launcher" "m5kro/RPG-Maker-MacOS-Launcher" "" "RPG-Maker-Launcher.zip"
     ;;
   scriptplayerplus)
     sync_github_cask "scriptplayerplus" "sioaeko/scriptplayer-plus" "v" "ScriptPlayerPlus-{version}-arm64-mac.dmg"
