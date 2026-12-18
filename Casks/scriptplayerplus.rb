@@ -1,6 +1,6 @@
 cask "scriptplayerplus" do
-  version "0.7.4"
-  sha256 "07bb061e597e023da32f386ebe5a76e002614a8d3733b8c3e2ac4077d4117ae1"
+  version "0.7.5"
+  sha256 "0b0df3b37a7568414f9b309b19bbdc903b8c734755f6e3217f15827a25212e58"
 
   url "https://github.com/sioaeko/scriptplayer-plus/releases/download/v#{version}/ScriptPlayerPlus-#{version}-arm64-mac.dmg"
   name "ScriptPlayer+"
