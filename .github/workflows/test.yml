@@ -16,6 +16,7 @@ jobs:
         cask:
           - fn-sync
           - finetune-nightly
+          - ghostty-icon
           - haima-cloud
           - macchiato
           - moonlight-vplus

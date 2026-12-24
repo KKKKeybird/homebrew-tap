@@ -8,6 +8,7 @@ Personal Homebrew tap for packages maintained by KeyBird.
 | ------------------ | ----------------- |
 | `finetune-nightly` | FineTune community nightly |
 | `fn-sync`          | 飞牛同步          |
+| `ghostty-icon`     | Ghostty with a local Finder icon |
 | `haima-cloud`      | 海马云电脑        |
 | `macchiato`        | Macchiato         |
 | `moonlight-vplus`  | Moonlight V+      |
@@ -61,3 +62,26 @@ Each install or upgrade sets the Finder icon from that local file if present.
 The default icon stays in place when the file is absent. The app's signed
 contents stay unchanged. To use the same icon in the running Dock, set
 `icon` in `~/.config/neovide/config.toml` to the absolute path of that file.
+
+## Ghostty with a local icon
+
+The sync tracks the stable Homebrew Ghostty cask for its version and SHA-256.
+The installer uses the official Ghostty DMG and preserves the signed contents,
+manual pages and shell completions. Close Ghostty and uninstall any existing
+`ghostty` or `ghostty@tip` cask before switching.
+
+```sh
+mkdir -p "$(brew --prefix)/etc/ghostty"
+cp ~/Pictures/Ghostty.icns "$(brew --prefix)/etc/ghostty/Ghostty.icns"
+brew install --cask KKKKeybird/tap/ghostty-icon
+```
+
+The Finder icon is applied on install and upgrade if the file exists. To use
+that icon in the Dock and keep updates under Homebrew control, add the following
+to your Ghostty config. Substitute your Homebrew prefix if it differs.
+
+```ini
+auto-update = off
+macos-icon = custom
+macos-custom-icon = /opt/homebrew/etc/ghostty/Ghostty.icns
+```

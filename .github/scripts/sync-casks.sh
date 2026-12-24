@@ -6,9 +6,9 @@ cd "${repo_root}"
 
 target="${1:-}"
 case "${target}" in
-  fn-sync|haima-cloud|macchiato|moonlight-vplus|neovide-icon|qiyou|scriptplayerplus|tmog) ;;
+  fn-sync|ghostty-icon|haima-cloud|macchiato|moonlight-vplus|neovide-icon|qiyou|scriptplayerplus|tmog) ;;
   *)
-    echo "Usage: $0 {fn-sync|haima-cloud|macchiato|moonlight-vplus|neovide-icon|qiyou|scriptplayerplus|tmog}" >&2
+    echo "Usage: $0 {fn-sync|ghostty-icon|haima-cloud|macchiato|moonlight-vplus|neovide-icon|qiyou|scriptplayerplus|tmog}" >&2
     exit 2
     ;;
 esac
@@ -72,6 +72,19 @@ sync_github_cask() {
 }
 
 case "${target}" in
+  ghostty-icon)
+    ghostty_json="$(curl -fsSL https://formulae.brew.sh/api/cask/ghostty.json)"
+    ghostty_version="$(jq -er '.version' <<<"${ghostty_json}")"
+    ghostty_url="$(jq -er '.url' <<<"${ghostty_json}")"
+    if [[ ! "${ghostty_version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ||
+          "${ghostty_url}" != "https://release.files.ghostty.org/${ghostty_version}/Ghostty.dmg" ]]
+    then
+      echo "Unexpected Ghostty version or download URL." >&2
+      exit 1
+    fi
+    ghostty_sha="$(jq -er '.sha256' <<<"${ghostty_json}")"
+    update_cask "ghostty-icon" "${ghostty_version}" "${ghostty_sha}"
+    ;;
   macchiato)
     sync_github_cask "macchiato" "KKKKeybird/Macchiato" "" "Macchiato.dmg"
     ;;
