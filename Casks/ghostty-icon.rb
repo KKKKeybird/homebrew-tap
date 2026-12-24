@@ -25,21 +25,28 @@ cask "ghostty-icon" do
   zsh_completion "#{appdir}/Ghostty.app/Contents/Resources/zsh/site-functions/_ghostty"
   fish_completion "#{appdir}/Ghostty.app/Contents/Resources/fish/vendor_completions.d/ghostty.fish"
 
-  postflight_steps do
-    run "/usr/bin/osascript",
+  preflight_steps do
+    run "/bin/sh",
         args: [
-          "-l", "JavaScript", "-e", <<~JAVASCRIPT,
-            ObjC.import("AppKit")
-            function run(argv) {
-              const file = argv[1]
-              if (!$.NSFileManager.defaultManager.fileExistsAtPath(file)) return
-              const image = $.NSImage.alloc.initWithContentsOfFile(file)
-              if (!image.isValid || !$.NSWorkspace.sharedWorkspace.setIconForFileOptions(image, argv[0], 0))
-                console.log("Could not apply Ghostty.icns to Ghostty")
-            }
-          JAVASCRIPT
-          "{{appdir}}/Ghostty.app",
-          "{{HOMEBREW_PREFIX}}/etc/ghostty/Ghostty.icns"
+          "-ec", <<~'SH',
+            app=$1
+            icons=$2
+            [ -f "$icons/Ghostty.icns" ] || exit 0
+            # Store the original ICNS as Finder's custom icon resource outside Contents.
+            badge="$app/Icon$(printf '\r')"
+            work=$(/usr/bin/mktemp -d -t ghostty-icon)
+            source_file="$work/icon.r"
+            trap '/bin/rm -f "$source_file" "$work/badge"; /bin/rmdir "$work"' EXIT
+            printf '%s\n' "read 'icns' (-16455) \"Ghostty.icns\";" > "$source_file"
+            /usr/bin/Rez -i "$icons" "$source_file" -o "$work/badge"
+            /usr/bin/SetFile -a V "$work/badge"
+            /bin/cp "$work/badge" "$badge"
+            /usr/bin/SetFile -a C "$app"
+            /usr/bin/touch "$app"
+          SH
+          "ghostty-icon",
+          "{{staged_path}}/Ghostty.app",
+          "{{HOMEBREW_PREFIX}}/etc/ghostty"
         ]
   end
 
