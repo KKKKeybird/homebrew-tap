@@ -6,9 +6,9 @@ cd "${repo_root}"
 
 target="${1:-}"
 case "${target}" in
-  fn-sync|haima-cloud|macchiato|moonlight-vplus|qiyou|scriptplayerplus|tmog) ;;
+  fn-sync|haima-cloud|macchiato|moonlight-vplus|neovide-icon|qiyou|scriptplayerplus|tmog) ;;
   *)
-    echo "Usage: $0 {fn-sync|haima-cloud|macchiato|moonlight-vplus|qiyou|scriptplayerplus|tmog}" >&2
+    echo "Usage: $0 {fn-sync|haima-cloud|macchiato|moonlight-vplus|neovide-icon|qiyou|scriptplayerplus|tmog}" >&2
     exit 2
     ;;
 esac
@@ -77,6 +77,30 @@ case "${target}" in
     ;;
   moonlight-vplus)
     sync_github_cask "moonlight-vplus" "qiin2333/moonlight-qt" "v" "Moonlight-VPlus-{version}-universal.dmg"
+    ;;
+  neovide-icon)
+    gh api repos/neovide/neovide/releases/latest | ruby -rjson -e '
+      release = JSON.parse(STDIN.read)
+      version = release.fetch("tag_name")
+      abort "Unexpected Neovide release tag" unless version.match?(/\A\d+\.\d+\.\d+\z/)
+      path = "Casks/neovide-icon.rb"
+      text = File.read(path)
+      def replace_field(text, prefix, value)
+        pattern = /^(#{Regexp.escape(prefix)} +)"[^"]+"/
+        abort "Expected one #{prefix} field" unless text.scan(pattern).size == 1
+        text.sub!(pattern) { $1 + value.to_json }
+      end
+      replace_field(text, "  version", version)
+      { "aarch64" => "  sha256 arm:", "x86_64" => "         intel:" }.each do |arch, field|
+        name = "Neovide-#{arch}-apple-darwin.dmg"
+        asset = release.fetch("assets").find { |item| item["name"] == name }
+        digest = asset && asset["digest"]
+        abort "Invalid or missing digest for #{name}" unless /\Asha256:[a-f0-9]{64}\z/.match?(digest)
+        replace_field(text, field, digest.split(":").last)
+      end
+      File.write(path, text) if text != File.read(path)
+      puts "neovide-icon: #{version}"
+    '
     ;;
   scriptplayerplus)
     sync_github_cask "scriptplayerplus" "sioaeko/scriptplayer-plus" "v" "ScriptPlayerPlus-{version}-arm64-mac.dmg"

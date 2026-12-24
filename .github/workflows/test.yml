@@ -19,6 +19,7 @@ jobs:
           - haima-cloud
           - macchiato
           - moonlight-vplus
+          - neovide-icon
           - qiyou
           - scriptplayerplus
           - tmog
