@@ -9,9 +9,13 @@ class AstrcopySource < Formula
   depends_on macos: :sonoma
 
   def install
-    # Homebrew already sandboxes the build. The system Observation macro
-    # cannot create a second sandbox inside it (same as std_swift_args).
-    inreplace "scripts/build.sh", "xcrun swiftc -target", "xcrun swiftc -disable-sandbox -target"
+    inreplace "scripts/build.sh" do |s|
+      # Homebrew already sandboxes the build. The system Observation macro
+      # cannot create a second sandbox inside it (same as std_swift_args).
+      s.gsub! "xcrun swiftc -target", "xcrun swiftc -disable-sandbox -target"
+      # Keep -O but avoid the whole-module IRGen crash on the macOS 26 runner.
+      s.gsub! "-O -whole-module-optimization", "-O"
+    end
 
     # Keep About's upgrade hint on the same channel as this installation.
     inreplace "Sources/AstrCopy/UI/PreferencesView.swift",
