@@ -17,6 +17,11 @@ on:
         default: ""
         required: false
         type: string
+      companion_path:
+        description: Optional second package kept at the same release
+        default: ""
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -60,18 +65,22 @@ jobs:
           CASK: ${{ inputs.cask }}
           PACKAGE_KIND: ${{ inputs.package_kind }}
           PACKAGE_PATH: ${{ inputs.package_path }}
+          COMPANION_PATH: ${{ inputs.companion_path }}
         shell: bash
         run: |
           set -euo pipefail
-          package_path="${PACKAGE_PATH:-Casks/${CASK}.rb}"
-          if git diff --quiet -- "${package_path}"; then
+          paths=("${PACKAGE_PATH:-Casks/${CASK}.rb}")
+          if [[ -n "$COMPANION_PATH" ]]; then
+            paths+=("$COMPANION_PATH")
+          fi
+          if git diff --quiet -- "${paths[@]}"; then
             echo "${CASK} is current."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "${package_path}"
+          git add -- "${paths[@]}"
           git commit -m "Update ${CASK} ${PACKAGE_KIND}"
           git pull --rebase
           git push

@@ -47,14 +47,33 @@ updates are managed by Homebrew rather than Sparkle.
 
 ## AstrCopy
 
+Choose one channel. Both follow stable releases, share the same Finder service
+and use the same task history. Quit AstrCopy from its menu bar before upgrades.
+
+**Prebuilt universal app** for Apple Silicon and Intel, macOS 14 or later.
+
 ```sh
 brew install --cask KKKKeybird/tap/astrcopy
 brew upgrade --cask KKKKeybird/tap/astrcopy
 ```
 
-Requires macOS 14 or later on Intel or Apple Silicon. The cask follows stable
-releases from 1.0.0 onward. Version 1.0.0 is ad-hoc signed and has no Apple
-notarization. Quit AstrCopy from its menu bar icon before upgrading.
+The app is ad-hoc signed and has no Apple notarization. If macOS cannot verify
+the developer, confirm the source and integrity first. Follow
+[Apple’s guidance](https://support.apple.com/102445) only if you trust the app.
+Stop if macOS reports damage or malware. The cask preserves Gatekeeper checks.
+
+**Build locally** with Xcode 26 or later. Homebrew checks the release tarball's
+SHA-256 and builds for the current architecture. No paid developer account is
+needed. Launch with `astrcopy-source`, or show the app in Finder with
+`astrcopy-source --reveal`. Leave the bundle in its Homebrew-managed location.
+
+```sh
+brew install --formula KKKKeybird/tap/astrcopy-source
+astrcopy-source
+```
+
+To upgrade the source build, run `brew upgrade --formula KKKKeybird/tap/astrcopy-source`.
+See the [installation and switching guide](https://github.com/KKKKeybird/AstrCopy/blob/main/docs/install.md).
 
 ## Neovide with a local icon
 

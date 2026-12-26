@@ -1,4 +1,4 @@
-name: Sync astrcopy cask
+name: Sync AstrCopy cask and source formula
 
 on:
   schedule:
@@ -12,3 +12,5 @@ jobs:
     uses: ./.github/workflows/_sync-cask.yml
     with:
       cask: astrcopy
+      package_kind: cask and source formula
+      companion_path: Formula/astrcopy-source.rb

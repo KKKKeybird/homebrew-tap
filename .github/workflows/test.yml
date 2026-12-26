@@ -43,3 +43,11 @@ jobs:
           brew style --cask "KKKKeybird/tap/${{ matrix.cask }}"
           # The scheduled sync updates versions independently of these package checks.
           brew audit --cask --online --except=livecheck_version "KKKKeybird/tap/${{ matrix.cask }}"
+
+      - name: Build and test AstrCopy from source
+        if: matrix.cask == 'astrcopy'
+        run: |
+          brew style --formula KKKKeybird/tap/astrcopy-source
+          brew audit --formula --online KKKKeybird/tap/astrcopy-source
+          brew install --formula KKKKeybird/tap/astrcopy-source
+          brew test KKKKeybird/tap/astrcopy-source
