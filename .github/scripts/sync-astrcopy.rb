@@ -2,7 +2,7 @@
 
 require "json"
 
-# Never replace a published version in place or fall back to an older beta.
+# The main cask follows stable releases only. Never republish the same version.
 module AstrCopySync
   VERSION = /\A(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+))?\z/
 
@@ -19,12 +19,12 @@ module AstrCopySync
 
       version = release["tag_name"].delete_prefix("v")
       next unless VERSION.match?(version)
-      next if release["prerelease"] && !version.include?("-beta.")
+      next if release["prerelease"] || version.include?("-beta.")
 
       [version, release.fetch("assets")]
     end
     version, assets = candidates.compact.max_by { |v, _| key(v) }
-    raise "No public release found" unless version
+    raise "No stable release found" unless version
 
     current = text.match(/^  version "([^"]+)"$/)[1]
     return text if (key(version) <=> key(current)).negative?

@@ -1,6 +1,6 @@
 cask "astrcopy" do
-  version "0.5.0-beta.1"
-  sha256 "178185537e03babce392579508139a38b179f9b20e201df7307992d6316841e4"
+  version "1.0.0"
+  sha256 "de23c03c57ed9f0eaefe5964095e738e49d452c7b2910a06166cd84641f9e1c8"
 
   url "https://github.com/KKKKeybird/AstrCopy/releases/download/v#{version}/AstrCopy-#{version}-universal-adhoc.zip"
   name "AstrCopy"
@@ -8,7 +8,7 @@ cask "astrcopy" do
   homepage "https://github.com/KKKKeybird/AstrCopy"
 
   livecheck do
-    skip "The AstrCopy sync workflow checks stable releases and public betas."
+    skip "The AstrCopy sync workflow checks stable releases."
   end
 
   depends_on macos: :sonoma
