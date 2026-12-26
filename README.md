@@ -34,6 +34,11 @@ Each package has an independent sync workflow, so one unavailable upstream does
 not block other updates. Cask releases are checked every six hours, and each run
 changes only its own package.
 
+[Test tap](https://github.com/KKKKeybird/homebrew-tap/actions/workflows/test.yml)
+checks changed packages on pull requests. Direct pushes to `main` skip it.
+Documentation-only changes need no macOS runner. For a full check of every
+cask and formula, open **Actions → Test tap → Run workflow**.
+
 For the community Nightly build, install and update with:
 
 ```sh

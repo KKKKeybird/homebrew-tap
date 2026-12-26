@@ -1,53 +1,91 @@
 name: Test tap
 
 on:
-  push:
-    branches: [main]
   pull_request:
+    paths:
+      - 'Casks/**/*.rb'
+      - 'Formula/**/*.rb'
+      - 'lib/**/*.rb'
+      - 'audit_exceptions/**'
+      - '.github/finetune-nightly.json'
+      - '.github/scripts/**'
+      - '.github/workflows/**'
+      - 'tests/**'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: test-tap-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      packages: ${{ steps.select.outputs.packages }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          # A PR checkout includes the synthetic merge and both parents.
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Select packages
+        id: select
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 .github/scripts/tap_checks.py >> "$GITHUB_OUTPUT"
+
+      - name: Check package selection
+        run: python3 tests/tap_checks_test.py
+
+      - name: Check release scripts
+        if: steps.select.outputs.sync == 'true'
+        run: bash -n .github/scripts/sync-casks.sh
+
+      - name: Check AstrCopy release selection
+        if: steps.select.outputs.astrcopy == 'true'
+        run: ruby tests/test_astrcopy_sync.rb
+
+      - name: Check FineTune release selection
+        if: steps.select.outputs.finetune == 'true'
+        run: python3 -m unittest discover -s tests -p test_finetune_nightly_sync.py
+
   test:
+    needs: plan
+    if: needs.plan.outputs.packages != '[]'
+    name: test (${{ matrix.package.cask || matrix.package.formula }})
     strategy:
       fail-fast: false
       matrix:
-        cask:
-          - astrcopy
-          - fn-sync
-          - finetune-nightly
-          - ghostty-icon
-          - haima-cloud
-          - macchiato
-          - moonlight-vplus
-          - neovide-icon
-          - qiyou
-          - scriptplayerplus
-          - tmog
+        package: ${{ fromJSON(needs.plan.outputs.packages) }}
     runs-on: macos-26
     steps:
-      - name: Check out tap
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-
+      # The pinned setup action checks out GITHUB_SHA and links this workspace as the tap.
       - name: Set up Homebrew
         uses: Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c # 2026.07.10.1
 
-      - name: Check AstrCopy release selection
-        if: matrix.cask == 'astrcopy'
-        run: ruby tests/test_astrcopy_sync.rb
+      - name: Verify tap checkout
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(cd "$(brew --repository KKKKeybird/tap)" && pwd -P)" = "$(pwd -P)"
 
       - name: Validate cask
+        if: matrix.package.cask != ''
+        env:
+          CASK: KKKKeybird/tap/${{ matrix.package.cask }}
         run: |
-          brew tap KKKKeybird/tap
-          brew style --cask "KKKKeybird/tap/${{ matrix.cask }}"
-          # The scheduled sync updates versions independently of these package checks.
-          brew audit --cask --online --except=livecheck_version "KKKKeybird/tap/${{ matrix.cask }}"
+          brew style --cask "$CASK"
+          brew audit --cask --online --except=livecheck_version "$CASK"
 
-      - name: Build and test AstrCopy from source
-        if: matrix.cask == 'astrcopy'
+      - name: Build and test formula
+        if: matrix.package.formula != ''
+        env:
+          FORMULA: KKKKeybird/tap/${{ matrix.package.formula }}
         run: |
-          brew style --formula KKKKeybird/tap/astrcopy-source
-          brew audit --formula --online KKKKeybird/tap/astrcopy-source
-          brew install --verbose --formula KKKKeybird/tap/astrcopy-source
-          brew test KKKKeybird/tap/astrcopy-source
+          brew style --formula "$FORMULA"
+          brew audit --formula --online "$FORMULA"
+          brew install --formula "$FORMULA"
+          brew test "$FORMULA"
