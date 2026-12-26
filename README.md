@@ -6,6 +6,7 @@ Personal Homebrew tap for packages maintained by KeyBird.
 
 | Cask               | Application       |
 | ------------------ | ----------------- |
+| `astrcopy`         | [AstrCopy](https://github.com/KKKKeybird/AstrCopy) |
 | `finetune-nightly` | FineTune community nightly |
 | `fn-sync`          | 飞牛同步          |
 | `ghostty-icon`     | Ghostty with a local Finder icon |
@@ -43,6 +44,17 @@ brew upgrade --cask finetune-nightly
 The Nightly uses a separate bundle identifier so it does not replace the
 upstream build. It is ad-hoc signed and not notarized, and its
 updates are managed by Homebrew rather than Sparkle.
+
+## AstrCopy
+
+```sh
+brew install --cask KKKKeybird/tap/astrcopy
+brew upgrade --cask KKKKeybird/tap/astrcopy
+```
+
+Requires macOS 14 or later on Intel or Apple Silicon. The sync tracks numbered
+public betas and stable versions. The current beta is ad-hoc signed and has
+not been notarized. Quit AstrCopy from its menu bar icon before upgrading.
 
 ## Neovide with a local icon
 

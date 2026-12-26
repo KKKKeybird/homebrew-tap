@@ -14,6 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         cask:
+          - astrcopy
           - fn-sync
           - finetune-nightly
           - ghostty-icon
@@ -31,6 +32,10 @@ jobs:
 
       - name: Set up Homebrew
         uses: Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c # 2026.07.10.1
+
+      - name: Check AstrCopy release selection
+        if: matrix.cask == 'astrcopy'
+        run: ruby tests/test_astrcopy_sync.rb
 
       - name: Validate cask
         run: |

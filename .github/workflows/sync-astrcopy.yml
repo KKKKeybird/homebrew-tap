@@ -1,0 +1,14 @@
+name: Sync astrcopy cask
+
+on:
+  schedule:
+    - cron: "17 2,8,14,20 * * *"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    permissions:
+      contents: write
+    uses: ./.github/workflows/_sync-cask.yml
+    with:
+      cask: astrcopy

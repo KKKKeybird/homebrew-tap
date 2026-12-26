@@ -6,9 +6,9 @@ cd "${repo_root}"
 
 target="${1:-}"
 case "${target}" in
-  fn-sync|ghostty-icon|haima-cloud|macchiato|moonlight-vplus|neovide-icon|qiyou|scriptplayerplus|tmog) ;;
+  fn-sync|ghostty-icon|haima-cloud|macchiato|moonlight-vplus|neovide-icon|qiyou|astrcopy|scriptplayerplus|tmog) ;;
   *)
-    echo "Usage: $0 {fn-sync|ghostty-icon|haima-cloud|macchiato|moonlight-vplus|neovide-icon|qiyou|scriptplayerplus|tmog}" >&2
+    echo "Usage: $0 {fn-sync|ghostty-icon|haima-cloud|macchiato|moonlight-vplus|neovide-icon|qiyou|astrcopy|scriptplayerplus|tmog}" >&2
     exit 2
     ;;
 esac
@@ -114,6 +114,9 @@ case "${target}" in
       File.write(path, text) if text != File.read(path)
       puts "neovide-icon: #{version}"
     '
+    ;;
+  astrcopy)
+    gh api "repos/KKKKeybird/AstrCopy/releases?per_page=100" | ruby .github/scripts/sync-astrcopy.rb
     ;;
   scriptplayerplus)
     sync_github_cask "scriptplayerplus" "sioaeko/scriptplayer-plus" "v" "ScriptPlayerPlus-{version}-arm64-mac.dmg"
