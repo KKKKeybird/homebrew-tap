@@ -1,6 +1,6 @@
 cask "astrcopy" do
-  version "0.4.0-beta.1"
-  sha256 "13503fa61f353ef799204abdecff5f1a43b273a70af0eb9cd014f8a8ddde49a1"
+  version "0.5.0-beta.1"
+  sha256 "178185537e03babce392579508139a38b179f9b20e201df7307992d6316841e4"
 
   url "https://github.com/KKKKeybird/AstrCopy/releases/download/v#{version}/AstrCopy-#{version}-universal-adhoc.zip"
   name "AstrCopy"
