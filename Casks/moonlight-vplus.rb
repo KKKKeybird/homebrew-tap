@@ -1,6 +1,6 @@
 cask "moonlight-vplus" do
-  version "6.6.2"
-  sha256 "fa257f6644b06e18113b5d2d64e588c59bb320080826388cbb96d7454b369f69"
+  version "6.6.1"
+  sha256 "54ce6a3e59ddbdbcc0271a0cb71a3fe89d071c62680832b4309a67885a6c8016"
 
   url "https://github.com/qiin2333/moonlight-qt/releases/download/v#{version}/Moonlight-VPlus-#{version}-universal.dmg"
   name "Moonlight V+"
