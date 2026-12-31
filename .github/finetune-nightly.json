@@ -1,11 +1,11 @@
 {
   "upstream": "KKKKeybird/FineTune",
-  "release_id": 438101914,
-  "release_tag": "nightly-20261108-e346c320b48d",
-  "release_url": "https://github.com/KKKKeybird/FineTune/releases/tag/nightly-20261108-e346c320b48d",
-  "tap_tag": "finetune-nightly-1.9.1-nightly.20261108.e346c320b48d-438101914",
-  "version": "1.9.1-nightly.20261108.e346c320b48d",
-  "source_sha256": "4e15787012e7898c9ba3211e1e3c18cce18e72c33cd849688d2a81fc7b4e4efb",
+  "release_id": 504828035,
+  "release_tag": "nightly-20261230-b019c07cf4d2",
+  "release_url": "https://github.com/KKKKeybird/FineTune/releases/tag/nightly-20261230-b019c07cf4d2",
+  "tap_tag": "finetune-nightly-1.9.1-nightly.20261230.b019c07cf4d2-504828035",
+  "version": "1.9.1-nightly.20261230.b019c07cf4d2",
+  "source_sha256": "8afbc12b3bc3797745017660f53b4aa6b7e248a163654cd517476754d764f7e2",
   "minimum_macos": "15.4",
   "architectures": [
     "arm64",
